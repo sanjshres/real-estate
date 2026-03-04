@@ -1,0 +1,32 @@
+{
+    "manifest_version": 3,
+    "name": "Property Finance Analyzer",
+    "version": "1.0",
+    "description": "Calculate and save real estate data on the fly.",
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://*.zillow.com/*",
+        "*://*.realtor.com/*",
+        "*://*.redfin.com/*",
+        "http://localhost:3001/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Analyze Property"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.zillow.com/*",
+                "*://*.realtor.com/*",
+                "*://*.redfin.com/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}
